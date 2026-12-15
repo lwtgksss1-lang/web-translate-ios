@@ -1,0 +1,43 @@
+name: WebTranslate
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  WebTranslate:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: WebTranslate
+    info:
+      path: WebTranslate/Info.plist
+      properties:
+        CFBundleDisplayName: 译页浏览器
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        NSSpeechRecognitionUsageDescription: 用于把网页视频的语音识别成文字并翻译成中文
+        NSMicrophoneUsageDescription: 用于语音识别相关功能
+    settings:
+      base:
+        # 改成你自己的唯一 Bundle ID，签名时若提示冲突就换一个
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.webtranslate
+        PRODUCT_NAME: WebTranslate
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
